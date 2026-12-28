@@ -1,0 +1,1 @@
+{"description":"MirrorFit Studio — one photo, whole rail. A virtual try-on storefront built on the Clothsy AI try-on API for HackTheFashion Global'26.","engines":{"node":">=18"},"license":"MIT","name":"mirrorfit-studio","private":true,"scripts":{"assets":"python3 tools/gen_assets.py","start":"node server.js"},"type":"commonjs","version":"0.1.0"}
