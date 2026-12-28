@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MirrorFit Studio — Try it on before you buy it</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">MirrorFit <span>Studio</span></div>
+  <div class="mode-badge" id="modeBadge">checking mode…</div>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>See it on <em>you</em> before it ships.</h1>
+    <p>Upload one photo, then try everything on the rail. MirrorFit uses the
+       Clothsy AI try-on API to show how a garment actually looks on you —
+       so you order the right thing once, not twice.</p>
+  </section>
+
+  <div class="layout">
+    <section class="panel" id="step-photo">
+      <h2><span class="step">1</span> Your photo</h2>
+      <div class="photo-box">
+        <img id="personPreview" alt="Your photo preview" hidden>
+        <div class="photo-empty" id="personEmpty">
+          <p>One clear photo of you, facing the camera, standing upright.</p>
+          <p class="hint">JPEG or PNG, up to 4 MB. Your photo is sent to the
+             Clothsy AI try-on service and deleted there automatically
+             (within 35 days at the latest).</p>
+        </div>
+      </div>
+      <div class="row">
+        <label class="btn ghost">
+          Upload a photo
+          <input type="file" id="personFile" accept="image/png,image/jpeg" hidden>
+        </label>
+        <button class="btn ghost" id="useDemoPerson" type="button">Use the demo model</button>
+      </div>
+      <p class="hint" id="demoPersonNote" hidden>The demo model is an illustration
+         for trying the interface — a real try-on needs a real photo of a
+         consenting adult.</p>
+
+      <div class="fit-box">
+        <h3>Fit note</h3>
+        <div class="row">
+          <label>Height (cm)
+            <input type="number" id="fitHeight" min="130" max="220" placeholder="168">
+          </label>
+          <label>Usual size
+            <select id="fitSize">
+              <option value="">—</option>
+              <option>XS</option><option>S</option><option selected>M</option>
+              <option>L</option><option>XL</option>
+            </select>
+          </label>
+        </div>
+        <p class="fit-note" id="fitNote">Tell us your height and usual size and
+           we'll flag how each piece is likely to fall on you.</p>
+      </div>
+    </section>
+
+    <section class="panel" id="step-garment">
+      <h2><span class="step">2</span> Pick a garment</h2>
+      <div class="rail" id="rail"></div>
+      <div class="row">
+        <label class="btn ghost">
+          Upload your own garment
+          <input type="file" id="garmentFile" accept="image/png,image/jpeg" hidden>
+        </label>
+        <span class="hint" id="garmentChoice">Nothing selected yet</span>
+      </div>
+
+      <label class="consent">
+        <input type="checkbox" id="consent">
+        <span>I'm 18 or older, the photo is of me (or I have the person's
+          permission), and I agree to it being processed for a virtual
+          try-on.</span>
+      </label>
+
+      <button class="btn primary" id="tryonBtn" type="button" disabled>Try it on</button>
+      <p class="status" id="status" role="status"></p>
+    </section>
+
+    <section class="panel" id="step-result">
+      <h2><span class="step">3</span> Your try-on</h2>
+      <div class="compare" id="compare" hidden>
+        <img id="beforeImg" alt="Before">
+        <div class="after-wrap" id="afterWrap">
+          <img id="afterImg" alt="After — AI try-on result">
+        </div>
+        <input type="range" id="compareRange" min="0" max="100" value="50"
+               aria-label="Compare before and after">
+        <span class="ai-label">AI-generated preview</span>
+      </div>
+      <div class="result-empty" id="resultEmpty">
+        <p>Your try-on will appear here, with a before/after slider.</p>
+      </div>
+      <p class="fit-note" id="resultFitNote"></p>
+    </section>
+  </div>
+
+  <section class="panel board">
+    <h2>Your look board</h2>
+    <p class="hint">Every try-on lands here, so you can compare pieces side by
+       side before you decide. One photo, whole rail — no re-uploading.</p>
+    <div class="board-grid" id="boardGrid">
+      <p class="hint" id="boardEmpty">Nothing tried on yet.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Powered by the Clothsy AI try-on API. Results are AI-generated previews —
+     use them together with the size guide before ordering.</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
